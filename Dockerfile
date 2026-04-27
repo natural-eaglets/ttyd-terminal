@@ -1,16 +1,5 @@
-FROM ubuntu:22.04
+FROM tsl0922/ttyd:latest
 
-# Install dependencies
-RUN apt-get update && apt-get install -y \
-    curl \
-    git \
-    bash
+RUN apk add --no-cache bash curl git
 
-# Install Hermes
-RUN curl -fsSL https://raw.githubusercontent.com/NousResearch/hermes-agent/main/scripts/install.sh | bash
-
-# Expose if needed (depends on Hermes usage)
-EXPOSE 3000
-
-# Start shell or your app
-CMD ["bash"]
+CMD sh -c "ttyd -p ${PORT:-8080} -W bash"
