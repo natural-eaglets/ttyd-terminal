@@ -1,7 +1,16 @@
-FROM tsl0922/ttyd:latest
+FROM ubuntu:22.04
 
-RUN apk add --no-cache openssh-client
+# Install dependencies
+RUN apt-get update && apt-get install -y \
+    curl \
+    git \
+    bash
 
-ENV PORT=8080
+# Install Hermes
+RUN curl -fsSL https://raw.githubusercontent.com/NousResearch/hermes-agent/main/scripts/install.sh | bash
 
-CMD sh -c "ttyd -p ${PORT} -c ${TTYD_USER}:${TTYD_PASSWORD} -W ssh -o StrictHostKeyChecking=no ${VM_USER}@${VM_HOST}"
+# Expose if needed (depends on Hermes usage)
+EXPOSE 3000
+
+# Start shell or your app
+CMD ["bash"]
